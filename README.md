@@ -121,7 +121,7 @@ video-chunker robot.mp4 --instruction "Separate segments for picking up and for 
 
 ```bash
 docker run --gpus all --ipc=host -p 8000:8000 -v ~/.cache/huggingface:/root/.cache/huggingface -e HF_TOKEN \
-    -e VLLM_MAX_MEDIA_REQUEST_DECODE_BYTES=4000000000 vllm/vllm-openai:v0.33.0 TBD/tempora-1 \
+    -e VLLM_MAX_MEDIA_REQUEST_DECODE_BYTES=4000000000 vllm/vllm-openai:v0.33.0 ambient-intelligence-labs/tempora-1 \
     --served-model-name tempora-1 --max-model-len 65536 --max-num-batched-tokens 32768 \
     --limit-mm-per-prompt '{"image": 0, "video": 1}' --trust-request-mm-kwargs --reasoning-parser qwen3
 ```

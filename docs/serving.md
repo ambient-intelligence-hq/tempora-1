@@ -62,7 +62,7 @@ docker run --gpus all --ipc=host -p 8000:8000 \
     -v ~/.cache/huggingface:/root/.cache/huggingface -e HF_TOKEN \
     -v /data/videos:/data/videos:ro \
     -e VLLM_MAX_MEDIA_REQUEST_DECODE_BYTES=4000000000 \
-    vllm/vllm-openai:v0.33.0 TBD/tempora-1 \
+    vllm/vllm-openai:v0.33.0 ambient-intelligence-labs/tempora-1 \
     --served-model-name tempora-1 \
     --max-model-len 65536 \
     --max-num-batched-tokens 32768 \
@@ -176,7 +176,7 @@ docker run --gpus all --ipc=host --shm-size 32g -p 30000:30000 \
     -v ~/.cache/huggingface:/root/.cache/huggingface -e HF_TOKEN \
     -v /data/videos:/data/videos:ro \
     lmsysorg/sglang:v0.5.23 python3 -m sglang.launch_server \
-    --model-path TBD/tempora-1 --host 0.0.0.0 --port 30000 \
+    --model-path ambient-intelligence-labs/tempora-1 --host 0.0.0.0 --port 30000 \
     --served-model-name tempora-1 \
     --context-length 65536 \
     --reasoning-parser qwen3 \

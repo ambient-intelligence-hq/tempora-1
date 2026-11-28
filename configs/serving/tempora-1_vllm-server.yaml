@@ -1,7 +1,7 @@
 name: Tempora-1 via vllm serve (thinking on)
 system: tempora-1
 runner: server
-model: TBD/tempora-1
+model: ambient-intelligence-labs/tempora-1
 prompt: PPT
 runs: 1
 params:

@@ -10,7 +10,7 @@ from .parsing import Chunk, parse_chunks
 from .prompt import build_prompt
 from .video import VideoConfig
 
-MODEL_ID = "TBD/tempora-1"   # TODO(release): Hugging Face repo of the released weights
+MODEL_ID = "ambient-intelligence-labs/tempora-1"   # Hugging Face repo of the released weights
 
 __all__ = ["MODEL_ID", "Chunk", "VideoChunker", "VideoConfig", "build_prompt", "parse_chunks"]
 

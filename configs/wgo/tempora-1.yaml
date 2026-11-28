@@ -1,7 +1,7 @@
 name: Tempora-1 (thinking on)
 system: tempora-1
 runner: vllm
-model: TBD/tempora-1
+model: ambient-intelligence-labs/tempora-1
 prompt: PPT
 runs: 3
 params:
@@ -12,5 +12,5 @@ pricing:
   input_per_m: 0.035
   output_per_m: 1.5
 order: 1
-notes: The released configuration. Model id is a placeholder until the weights are published (override with --model).
+notes: The released configuration (override the weights with --model, e.g. a local path).
   Priced at the OpenRouter list price of qwen/qwen3.8-27b, the same architecture.

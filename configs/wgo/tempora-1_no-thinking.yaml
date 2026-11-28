@@ -1,7 +1,7 @@
 name: Tempora-1 (thinking off)
 system: tempora-1
 runner: vllm
-model: TBD/tempora-1
+model: ambient-intelligence-labs/tempora-1
 prompt: PPT
 runs: 3
 params:
