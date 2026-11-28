@@ -1,0 +1,18 @@
+name: Tempora-1 via vllm serve (thinking on)
+system: tempora-1
+runner: server
+model: TBD/tempora-1
+prompt: PPT
+runs: 1
+params:
+  base_url: http://localhost:8000/v1
+  server: vllm
+  thinking: true
+  video_via: file
+  workers: 16
+pricing:
+  input_per_m: 0.035
+  output_per_m: 1.5
+order: 1
+notes: Measures serving with vllm serve + video_chunker.client against the offline benchmark run (docs/serving.md).
+  Start the server as in docs/serving.md, with --allowed-local-media-path covering the data folder.

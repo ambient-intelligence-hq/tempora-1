@@ -1,0 +1,11 @@
+name: Gemini 3.8 Flash, contact sheets + Refiner prompt
+system: Gemini 3.8 Flash
+runner: api_sheets
+model: google/gemini-3.8-flash
+prompt: refiner
+runs: 1
+params:
+  temperature: 0.1
+pricing:
+  gateway: true
+order: 52

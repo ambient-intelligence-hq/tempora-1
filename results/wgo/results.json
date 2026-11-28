@@ -1,0 +1,869 @@
+[
+ {
+  "slug": "tempora-1",
+  "name": "Tempora-1 (thinking on)",
+  "system": "tempora-1",
+  "runner": "vllm",
+  "model": "TBD/tempora-1",
+  "prompt": "PPT",
+  "runs": 3,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.5099,
+    "e2e_f1": 0.3251,
+    "label_acc": 0.6374,
+    "pred_per_gold": 0.9901,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.7003,
+    "e2e_f1": 0.4277,
+    "label_acc": 0.6107,
+    "pred_per_gold": 0.8911,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.7135,
+    "e2e_f1": 0.5365,
+    "label_acc": 0.7519,
+    "pred_per_gold": 0.9295,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.403,
+    "e2e_f1": 0.2422,
+    "label_acc": 0.6008,
+    "pred_per_gold": 1.0376,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.5054,
+    0.5122
+   ],
+   "e2e_f1": [
+    0.3154,
+    0.3432
+   ]
+  },
+  "cost_per_video_hour": 0.094
+ },
+ {
+  "slug": "tempora-1_no-thinking",
+  "name": "Tempora-1 (thinking off)",
+  "system": "tempora-1",
+  "runner": "vllm",
+  "model": "TBD/tempora-1",
+  "prompt": "PPT",
+  "runs": 3,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.4759,
+    "e2e_f1": 0.2992,
+    "label_acc": 0.6287,
+    "pred_per_gold": 1.0363,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.734,
+    "e2e_f1": 0.4344,
+    "label_acc": 0.5918,
+    "pred_per_gold": 0.9133,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.7155,
+    "e2e_f1": 0.5071,
+    "label_acc": 0.709,
+    "pred_per_gold": 0.9241,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.3437,
+    "e2e_f1": 0.2103,
+    "label_acc": 0.6118,
+    "pred_per_gold": 1.105,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.4736,
+    0.4794
+   ],
+   "e2e_f1": [
+    0.2836,
+    0.3121
+   ]
+  },
+  "cost_per_video_hour": 0.042
+ },
+ {
+  "slug": "qwen3.8-27b_base",
+  "name": "Qwen3.8-27B (base, thinking off)",
+  "system": "Qwen3.8-27B",
+  "runner": "vllm",
+  "model": "Qwen/Qwen3.8-27B",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.2593,
+    "e2e_f1": 0.0429,
+    "label_acc": 0.1656,
+    "pred_per_gold": 0.6299,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.5263,
+    "e2e_f1": 0.0772,
+    "label_acc": 0.1467,
+    "pred_per_gold": 0.9,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.338,
+    "e2e_f1": 0.0657,
+    "label_acc": 0.1944,
+    "pred_per_gold": 0.7317,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.129,
+    "e2e_f1": 0.0224,
+    "label_acc": 0.1739,
+    "pred_per_gold": 0.517,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.2593,
+    0.2593
+   ],
+   "e2e_f1": [
+    0.0429,
+    0.0429
+   ]
+  },
+  "cost_per_video_hour": 0.036
+ },
+ {
+  "slug": "gemini-4-carbon_video",
+  "name": "Gemini 4 Carbon (default reasoning)",
+  "system": "Gemini 4 Carbon",
+  "runner": "api_video",
+  "model": "google/gemini-4-carbon",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.4917,
+    "e2e_f1": 0.3181,
+    "label_acc": 0.6469,
+    "pred_per_gold": 0.9381,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.786,
+    "e2e_f1": 0.4842,
+    "label_acc": 0.6161,
+    "pred_per_gold": 0.9,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.6883,
+    "e2e_f1": 0.4615,
+    "label_acc": 0.6706,
+    "pred_per_gold": 1.0081,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.3458,
+    "e2e_f1": 0.2269,
+    "label_acc": 0.6561,
+    "pred_per_gold": 0.9319,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.4917,
+    0.4917
+   ],
+   "e2e_f1": [
+    0.3181,
+    0.3181
+   ]
+  },
+  "cost_per_video_hour": 0.967
+ },
+ {
+  "slug": "gemini-4-carbon_video_reasoning-off",
+  "name": "Gemini 4 Carbon (reasoning off)",
+  "system": "Gemini 4 Carbon",
+  "runner": "api_video",
+  "model": "google/gemini-4-carbon",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.4966,
+    "e2e_f1": 0.3429,
+    "label_acc": 0.6906,
+    "pred_per_gold": 0.9623,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.7755,
+    "e2e_f1": 0.5238,
+    "label_acc": 0.6754,
+    "pred_per_gold": 0.96,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.7317,
+    "e2e_f1": 0.5122,
+    "label_acc": 0.7,
+    "pred_per_gold": 1.0,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.3442,
+    "e2e_f1": 0.2397,
+    "label_acc": 0.6962,
+    "pred_per_gold": 0.9532,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.4966,
+    0.4966
+   ],
+   "e2e_f1": [
+    0.3429,
+    0.3429
+   ]
+  },
+  "cost_per_video_hour": 0.72
+ },
+ {
+  "slug": "gemini-4-carbon_sheets",
+  "name": "Gemini 4 Carbon, contact sheets + Refiner prompt",
+  "system": "Gemini 4 Carbon",
+  "runner": "api_sheets",
+  "model": "google/gemini-4-carbon",
+  "prompt": "refiner",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.5473,
+    "e2e_f1": 0.3881,
+    "label_acc": 0.7091,
+    "pred_per_gold": 0.8937,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.8166,
+    "e2e_f1": 0.5398,
+    "label_acc": 0.661,
+    "pred_per_gold": 0.9267,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.7851,
+    "e2e_f1": 0.595,
+    "label_acc": 0.7579,
+    "pred_per_gold": 0.9675,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.3927,
+    "e2e_f1": 0.2808,
+    "label_acc": 0.7151,
+    "pred_per_gold": 0.8638,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.5473,
+    0.5473
+   ],
+   "e2e_f1": [
+    0.3881,
+    0.3881
+   ]
+  },
+  "cost_per_video_hour": 1.59
+ },
+ {
+  "slug": "gemini-4-neon_video",
+  "name": "Gemini 4 Neon (default reasoning)",
+  "system": "Gemini 4 Neon",
+  "runner": "api_video",
+  "model": "google/gemini-4-neon",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.431,
+    "e2e_f1": 0.2922,
+    "label_acc": 0.678,
+    "pred_per_gold": 1.0175,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.8276,
+    "e2e_f1": 0.5448,
+    "label_acc": 0.6583,
+    "pred_per_gold": 0.9333,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.561,
+    "e2e_f1": 0.3984,
+    "label_acc": 0.7101,
+    "pred_per_gold": 1.0,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.2783,
+    "e2e_f1": 0.189,
+    "label_acc": 0.6791,
+    "pred_per_gold": 1.0489,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.431,
+    0.431
+   ],
+   "e2e_f1": [
+    0.2922,
+    0.2922
+   ]
+  },
+  "cost_per_video_hour": 3.771
+ },
+ {
+  "slug": "gemini-4-neon_video_reasoning-lowest",
+  "name": "Gemini 4 Neon (lowest reasoning)",
+  "system": "Gemini 4 Neon",
+  "runner": "api_video",
+  "model": "google/gemini-4-neon",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.4575,
+    "e2e_f1": 0.2887,
+    "label_acc": 0.6311,
+    "pred_per_gold": 0.93,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.8182,
+    "e2e_f1": 0.4895,
+    "label_acc": 0.5983,
+    "pred_per_gold": 0.9067,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.5633,
+    "e2e_f1": 0.4163,
+    "label_acc": 0.7391,
+    "pred_per_gold": 0.9919,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.3145,
+    "e2e_f1": 0.1905,
+    "label_acc": 0.6056,
+    "pred_per_gold": 0.9213,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.4575,
+    0.4575
+   ],
+   "e2e_f1": [
+    0.2887,
+    0.2887
+   ]
+  },
+  "cost_per_video_hour": 1.724
+ },
+ {
+  "slug": "gemini-4-hydrogen_video",
+  "name": "Gemini 4 Hydrogen (default reasoning)",
+  "system": "Gemini 4 Hydrogen",
+  "runner": "api_video",
+  "model": "google/gemini-4-hydrogen",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.4069,
+    "e2e_f1": 0.2708,
+    "label_acc": 0.6655,
+    "pred_per_gold": 0.8789,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.7324,
+    "e2e_f1": 0.493,
+    "label_acc": 0.6731,
+    "pred_per_gold": 0.8933,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.4979,
+    "e2e_f1": 0.346,
+    "label_acc": 0.6949,
+    "pred_per_gold": 0.9268,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.2766,
+    "e2e_f1": 0.1783,
+    "label_acc": 0.6446,
+    "pred_per_gold": 0.8617,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.4069,
+    0.4069
+   ],
+   "e2e_f1": [
+    0.2708,
+    0.2708
+   ]
+  },
+  "cost_per_video_hour": 1.433
+ },
+ {
+  "slug": "gemini-4-hydrogen_video_reasoning-minimal",
+  "name": "Gemini 4 Hydrogen (minimal reasoning)",
+  "system": "Gemini 4 Hydrogen",
+  "runner": "api_video",
+  "model": "google/gemini-4-hydrogen",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.3759,
+    "e2e_f1": 0.1942,
+    "label_acc": 0.5167,
+    "pred_per_gold": 0.7187,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.7447,
+    "e2e_f1": 0.3617,
+    "label_acc": 0.4857,
+    "pred_per_gold": 0.88,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.5106,
+    "e2e_f1": 0.3319,
+    "label_acc": 0.65,
+    "pred_per_gold": 0.9106,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.1974,
+    "e2e_f1": 0.0895,
+    "label_acc": 0.4533,
+    "pred_per_gold": 0.617,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.3759,
+    0.3759
+   ],
+   "e2e_f1": [
+    0.1942,
+    0.1942
+   ]
+  },
+  "cost_per_video_hour": 0.786
+ },
+ {
+  "slug": "gemini-4-hydrogen_sheets",
+  "name": "Gemini 4 Hydrogen, contact sheets + Refiner prompt",
+  "system": "Gemini 4 Hydrogen",
+  "runner": "api_sheets",
+  "model": "google/gemini-4-hydrogen",
+  "prompt": "refiner",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.4131,
+    "e2e_f1": 0.2931,
+    "label_acc": 0.7096,
+    "pred_per_gold": 0.7725,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.6186,
+    "e2e_f1": 0.3918,
+    "label_acc": 0.6333,
+    "pred_per_gold": 0.94,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.6335,
+    "e2e_f1": 0.4796,
+    "label_acc": 0.7571,
+    "pred_per_gold": 0.7967,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.2783,
+    "e2e_f1": 0.2062,
+    "label_acc": 0.7411,
+    "pred_per_gold": 0.7128,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.4131,
+    0.4131
+   ],
+   "e2e_f1": [
+    0.2931,
+    0.2931
+   ]
+  },
+  "cost_per_video_hour": 3.033
+ },
+ {
+  "slug": "elorian-glimpse_sheets",
+  "name": "Elorian Glimpse, contact sheets + Refiner prompt",
+  "system": "Elorian Glimpse",
+  "runner": "api_sheets",
+  "model": "elorian/glimpse",
+  "prompt": "refiner",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.3927,
+    "e2e_f1": 0.2393,
+    "label_acc": 0.6093,
+    "pred_per_gold": 0.9125,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.5592,
+    "e2e_f1": 0.4145,
+    "label_acc": 0.7412,
+    "pred_per_gold": 1.0267,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.6026,
+    "e2e_f1": 0.4803,
+    "label_acc": 0.7971,
+    "pred_per_gold": 0.8618,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.2815,
+    "e2e_f1": 0.1171,
+    "label_acc": 0.416,
+    "pred_per_gold": 0.8894,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.3927,
+    0.3927
+   ],
+   "e2e_f1": [
+    0.2393,
+    0.2393
+   ]
+  },
+  "cost_per_video_hour": 6.97
+ },
+ {
+  "slug": "gemini-3.8-flash_video",
+  "name": "Gemini 3.8 Flash (default reasoning)",
+  "system": "Gemini 3.8 Flash",
+  "runner": "api_video",
+  "model": "google/gemini-3.8-flash",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.2792,
+    "e2e_f1": 0.16,
+    "label_acc": 0.573,
+    "pred_per_gold": 0.716,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.5382,
+    "e2e_f1": 0.3127,
+    "label_acc": 0.5811,
+    "pred_per_gold": 0.8333,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.4533,
+    "e2e_f1": 0.32,
+    "label_acc": 0.7059,
+    "pred_per_gold": 0.8293,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.1368,
+    "e2e_f1": 0.0594,
+    "label_acc": 0.434,
+    "pred_per_gold": 0.6489,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.2792,
+    0.2792
+   ],
+   "e2e_f1": [
+    0.16,
+    0.16
+   ]
+  },
+  "cost_per_video_hour": 0.623
+ },
+ {
+  "slug": "gemini-3.8-flash_video_reasoning-minimal",
+  "name": "Gemini 3.8 Flash (minimal reasoning)",
+  "system": "Gemini 3.8 Flash",
+  "runner": "api_video",
+  "model": "google/gemini-3.8-flash",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.2381,
+    "e2e_f1": 0.1176,
+    "label_acc": 0.4938,
+    "pred_per_gold": 0.8089,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.5164,
+    "e2e_f1": 0.2691,
+    "label_acc": 0.5211,
+    "pred_per_gold": 0.8333,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.4159,
+    "e2e_f1": 0.2124,
+    "label_acc": 0.5106,
+    "pred_per_gold": 0.8374,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.0996,
+    "e2e_f1": 0.0427,
+    "label_acc": 0.4286,
+    "pred_per_gold": 0.7936,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.2381,
+    0.2381
+   ],
+   "e2e_f1": [
+    0.1176,
+    0.1176
+   ]
+  },
+  "cost_per_video_hour": 0.236
+ },
+ {
+  "slug": "gemini-3.8-flash_sheets",
+  "name": "Gemini 3.8 Flash, contact sheets + Refiner prompt",
+  "system": "Gemini 3.8 Flash",
+  "runner": "api_sheets",
+  "model": "google/gemini-3.8-flash",
+  "prompt": "refiner",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.3689,
+    "e2e_f1": 0.2214,
+    "label_acc": 0.6,
+    "pred_per_gold": 0.7147,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.5861,
+    "e2e_f1": 0.3663,
+    "label_acc": 0.625,
+    "pred_per_gold": 0.82,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.4906,
+    "e2e_f1": 0.3585,
+    "label_acc": 0.7308,
+    "pred_per_gold": 0.7236,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.2611,
+    "e2e_f1": 0.1343,
+    "label_acc": 0.5146,
+    "pred_per_gold": 0.6787,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.3689,
+    0.3689
+   ],
+   "e2e_f1": [
+    0.2214,
+    0.2214
+   ]
+  },
+  "cost_per_video_hour": 1.421
+ },
+ {
+  "slug": "pegasus-1.6",
+  "name": "Pegasus 1.6",
+  "system": "Pegasus 1.6",
+  "runner": "pegasus",
+  "model": "pegasus1.6",
+  "prompt": "PPT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.2803,
+    "e2e_f1": 0.1638,
+    "label_acc": 0.5844,
+    "pred_per_gold": 0.4791,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.6343,
+    "e2e_f1": 0.3582,
+    "label_acc": 0.5647,
+    "pred_per_gold": 0.7867,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.3015,
+    "e2e_f1": 0.2412,
+    "label_acc": 0.8,
+    "pred_per_gold": 0.6179,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.1234,
+    "e2e_f1": 0.057,
+    "label_acc": 0.4615,
+    "pred_per_gold": 0.3447,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.2803,
+    0.2803
+   ],
+   "e2e_f1": [
+    0.1638,
+    0.1638
+   ]
+  },
+  "cost_per_video_hour": 1.75
+ },
+ {
+  "slug": "pegasus-1.6_rules",
+  "name": "Pegasus 1.6 (WGO rules prompt)",
+  "system": "Pegasus 1.6",
+  "runner": "pegasus",
+  "model": "pegasus1.6",
+  "prompt": "RT",
+  "runs": 1,
+  "episodes": 100,
+  "mean": {
+   "all": {
+    "seg_f1": 0.2366,
+    "e2e_f1": 0.1315,
+    "label_acc": 0.5556,
+    "pred_per_gold": 0.4334,
+    "valid_json": 1.0
+   },
+   "droid": {
+    "seg_f1": 0.5585,
+    "e2e_f1": 0.2943,
+    "label_acc": 0.527,
+    "pred_per_gold": 0.7667,
+    "valid_json": 1.0
+   },
+   "galaxea": {
+    "seg_f1": 0.1011,
+    "e2e_f1": 0.0562,
+    "label_acc": 0.5556,
+    "pred_per_gold": 0.4472,
+    "valid_json": 1.0
+   },
+   "homer": {
+    "seg_f1": 0.1383,
+    "e2e_f1": 0.0836,
+    "label_acc": 0.6047,
+    "pred_per_gold": 0.3234,
+    "valid_json": 1.0
+   }
+  },
+  "range": {
+   "seg_f1": [
+    0.2366,
+    0.2366
+   ],
+   "e2e_f1": [
+    0.1315,
+    0.1315
+   ]
+  },
+  "cost_per_video_hour": 1.75
+ }
+]

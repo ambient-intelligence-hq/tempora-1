@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-chunker"
+version = "0.1.0"
+description = "Instruction-conditioned video chunking with Tempora-1, and the WGO-Bench evaluation behind its results."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Running the model (one GPU with >= 80 GB; tested on H200).
+infer = [
+    "vllm==0.33.0",
+    "qwen-vl-utils",
+    "torchcodec",
+    "av",
+    "transformers",
+]
+# Benchmark data, baselines, scoring and reports (no GPU needed).
+wgo = [
+    "av",
+    "pillow",
+    "pyarrow",
+    "huggingface_hub",
+    "openai>=1.40",
+    "requests",
+    "pyyaml",
+]
+# Talking to a running vLLM / SGLang server (see docs/serving.md).
+client = ["openai>=1.40", "av"]
+dev = ["pytest"]
+
+[project.scripts]
+video-chunker = "video_chunker.cli:main"
+video-chunker-client = "video_chunker.client:main"
+wgo = "video_chunker.wgo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

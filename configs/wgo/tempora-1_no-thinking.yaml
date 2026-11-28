@@ -1,0 +1,15 @@
+name: Tempora-1 (thinking off)
+system: tempora-1
+runner: vllm
+model: TBD/tempora-1
+prompt: PPT
+runs: 3
+params:
+  thinking: false
+  max_tokens: 3072
+  max_model_len: 40960
+pricing:
+  input_per_m: 0.035
+  output_per_m: 1.5
+order: 2
+notes: Same weights, answering directly.

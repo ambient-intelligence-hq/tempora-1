@@ -1,0 +1,16 @@
+name: Tempora-1 (thinking on)
+system: tempora-1
+runner: vllm
+model: TBD/tempora-1
+prompt: PPT
+runs: 3
+params:
+  thinking: true
+  max_tokens: 32768
+  max_model_len: 65536
+pricing:
+  input_per_m: 0.035
+  output_per_m: 1.5
+order: 1
+notes: The released configuration. Model id is a placeholder until the weights are published (override with --model).
+  Priced at the OpenRouter list price of qwen/qwen3.8-27b, the same architecture.

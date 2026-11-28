@@ -1,0 +1,12 @@
+name: Gemini 4 Carbon, contact sheets + Refiner prompt
+system: Gemini 4 Carbon
+runner: api_sheets
+model: google/gemini-4-carbon
+prompt: refiner
+runs: 1
+params:
+  temperature: 0.1
+pricing:
+  gateway: true
+order: 12
+notes: The WGO-Bench write-up's pipeline with a newer model.

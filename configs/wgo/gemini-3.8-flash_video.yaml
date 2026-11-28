@@ -1,0 +1,11 @@
+name: Gemini 3.8 Flash (default reasoning)
+system: Gemini 3.8 Flash
+runner: api_video
+model: google/gemini-3.8-flash
+prompt: PPT
+runs: 1
+params:
+  temperature: 0.1
+pricing:
+  gateway: true
+order: 50

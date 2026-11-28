@@ -1,0 +1,13 @@
+name: Gemini 4 Neon (lowest reasoning)
+system: Gemini 4 Neon
+runner: api_video
+model: google/gemini-4-neon
+prompt: PPT
+runs: 1
+params:
+  temperature: 0.1
+  reasoning: none
+pricing:
+  gateway: true
+order: 21
+notes: Neon cannot switch reasoning off; effort none still spends about 550 reasoning tokens per episode.

@@ -1,0 +1,11 @@
+name: Gemini 4 Neon (default reasoning)
+system: Gemini 4 Neon
+runner: api_video
+model: google/gemini-4-neon
+prompt: PPT
+runs: 1
+params:
+  temperature: 0.1
+pricing:
+  gateway: true
+order: 20

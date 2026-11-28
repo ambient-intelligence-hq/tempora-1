@@ -1,0 +1,13 @@
+name: Elorian Glimpse, contact sheets + Refiner prompt
+system: Elorian Glimpse
+runner: api_sheets
+model: elorian/glimpse
+prompt: refiner
+runs: 1
+params:
+  temperature: 0.1
+  json_mode: false
+pricing:
+  gateway: true
+order: 40
+notes: No JSON mode; the prompt still asks for JSON only.

@@ -1,0 +1,18 @@
+name: Tempora-1 via SGLang (thinking on)
+system: tempora-1
+runner: server
+model: TBD/tempora-1
+prompt: PPT
+runs: 1
+params:
+  base_url: http://localhost:30000/v1
+  server: sglang
+  thinking: true
+  video_via: file
+  workers: 16
+pricing:
+  input_per_m: 0.035
+  output_per_m: 1.5
+order: 2
+notes: SGLang's video pipeline cannot be set to match training (docs/serving.md); this measures what that costs. Run
+  with --workers 2 on long HD video.

@@ -1,0 +1,20 @@
+name: Tempora-1 via vllm serve, processor on GPU (thinking on)
+system: tempora-1
+runner: server
+model: TBD/tempora-1
+prompt: PPT
+runs: 1
+params:
+  base_url: http://localhost:8000/v1
+  server: vllm
+  thinking: true
+  video_via: file
+  workers: 16
+  processor_device: cuda
+pricing:
+  input_per_m: 0.035
+  output_per_m: 1.5
+order: 1
+notes: As tempora-1_vllm-server, with the HF processor resizing frames on the GPU (closer to offline pixels,
+  docs/serving.md). Start the server with --gpu-memory-utilization 0.8 and --allowed-local-media-path covering the data
+  folder.

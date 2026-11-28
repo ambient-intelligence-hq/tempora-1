@@ -1,0 +1,12 @@
+name: Pegasus 1.6
+system: Pegasus 1.6
+runner: pegasus
+model: pegasus1.6
+prompt: PPT
+runs: 1
+params:
+  temperature: 0.0
+pricing:
+  per_video_hour: 1.75
+order: 60
+notes: TwelveLabs list price, billed by video duration.

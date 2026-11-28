@@ -1,0 +1,12 @@
+name: Pegasus 1.6 (WGO rules prompt)
+system: Pegasus 1.6
+runner: pegasus
+model: pegasus1.6
+prompt: RT
+runs: 1
+params:
+  temperature: 0.0
+pricing:
+  per_video_hour: 1.75
+order: 61
+notes: The explicit annotation rules instead of the pick/place instruction.

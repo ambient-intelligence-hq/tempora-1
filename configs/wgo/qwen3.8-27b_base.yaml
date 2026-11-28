@@ -1,0 +1,15 @@
+name: Qwen3.8-27B (base, thinking off)
+system: Qwen3.8-27B
+runner: vllm
+model: Qwen/Qwen3.8-27B
+prompt: PPT
+runs: 1
+params:
+  thinking: false
+  max_tokens: 3072
+  max_model_len: 40960
+pricing:
+  input_per_m: 0.035
+  output_per_m: 1.5
+order: 3
+notes: The base model Tempora-1 starts from, with the same video sampling and prompt.

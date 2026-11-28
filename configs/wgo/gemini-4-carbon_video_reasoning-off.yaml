@@ -1,0 +1,13 @@
+name: Gemini 4 Carbon (reasoning off)
+system: Gemini 4 Carbon
+runner: api_video
+model: google/gemini-4-carbon
+prompt: PPT
+runs: 1
+params:
+  temperature: 0.1
+  reasoning: none
+pricing:
+  gateway: true
+order: 11
+notes: 'reasoning effort none: 0 reasoning tokens.'
