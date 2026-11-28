@@ -1,15 +1,19 @@
 # Tempora-1
 
-**Instruction-conditioned video segmentation for general video and robotics.** Tempora-1 is an open 27B
-vision-language model, fine-tuned from Qwen3.8-27B. Give it a video and a plain-language instruction that says what
+
+[Blog post](https://goambient.ai/blog/tempora-1/) · [Model weights](https://huggingface.co/ambient-intelligence-labs/tempora-1) · [WGO-Bench results](results/wgo/RESULTS.md) · [Evaluation protocol](docs/wgo_protocol.md)
+
+**Instruction-conditioned teporal video segmentation model for general video and robotics.** 
+
+Tempora-1 is an open 27B vision-language model, fine-tuned from Qwen3.8-27B. Give it a video and a plain-language instruction that says what
 counts as a segment; it returns the matching events in order as JSON, each with a start time, an end time, a short
 label and any metadata fields you ask for. The instruction sets the granularity and the filter: every pick and every
 place in a robot episode, the steps of a recipe, the sections of a talk with the speaker's name, or only the stretches
 where a trackside banner is in view.
 
-[Blog post](#) · [Model weights](#) · [WGO-Bench results](results/wgo/RESULTS.md) · [Evaluation protocol](docs/wgo_protocol.md)
+<img width="923" height="658" alt="image" src="https://github.com/user-attachments/assets/b32749f6-67f1-4c79-8ff8-97b72331be6e" />
 
-<!-- TODO(release): link the blog post and the Hugging Face model repo; set MODEL_ID in src/video_chunker/__init__.py -->
+
 
 ```text
 Instruction: Separate segments for picking up and for placing each object.
@@ -169,50 +173,6 @@ label judgements wherever the matched pairs are unchanged, so it reproduces the 
 `--rejudge` asks the judge again (expect ±0.01 to 0.03 end-to-end F1 from judge noise). `scripts/reproduce_wgo.sh`
 runs every row. API keys go in `.env` (see [`.env.example`](.env.example)).
 
-## Repository layout
-
-```text
-src/video_chunker/
-  model.py           VideoChunker: vLLM inference with the training-time video sampling
-  prompt.py          the prompt format
-  parsing.py         answer -> chunks
-  video.py           frame sampling settings
-  client.py          client for a vLLM / SGLang server that matches the training sampling
-  cli.py             `video-chunker`
-  wgo/
-    data.py          download WGO-Bench, extract the videos
-    prompts.py       the benchmark instructions (shared by every system) and the Refiner prompt
-    metrics.py       IoU matching, boundary snapping, F1
-    judge.py         label judge for end-to-end F1
-    scoring.py       predictions -> per-episode counts -> pooled metrics
-    report.py        results table and cost per video-hour
-    runners/         vllm_local · api_video · api_sheets (Refiner replica) · pegasus
-    cli.py           `wgo prepare | run | score | report`
-configs/wgo/         one YAML per results row
-results/wgo/         released predictions and scores for every row
-docs/wgo_protocol.md how the benchmark is run and scored
-docs/serving.md      vLLM and SGLang setup
-scripts/             reproduce_wgo.sh · check_serving_parity.py
-tests/
-```
-
-## Limitations
-
-- Like every frontier model we tested, it sometimes misnames small objects at low resolution and confuses a robot's
-  left and right arm.
-- In fine-grained labelling it sometimes merges two close, related events into one.
-- It sees frames only. Sound, such as spoken instructions or beeps, is not used.
-- Labels are short and generic where the instruction is vague; name the objects or the task when labels matter.
-- On WGO-Bench, first-person household video (HomER) is much harder than robot video (seg F1 0.40 against about 0.70).
-- The reasoning trace is not trained for correctness; occasionally it argues the model into merging a pick with its
-  place. In our WGO-Bench runs, one of 1,140 thinking answers ran out of its 32k-token budget without an answer.
-- Timestamps are only as fine as the sampling: 1/3 s at the default rate, coarser for long videos.
-
-## License
-
-<!-- TODO(release): code and weights license. WGO-Bench is CC BY-NC-SA 4.0; the released predictions in results/wgo
-are derived from it. -->
-To be decided before release.
 
 ## Acknowledgements
 
@@ -224,9 +184,9 @@ Qwen3.8-27B.
 
 ```bibtex
 @misc{tempora1,
-  title  = {Tempora-1: instruction-conditioned video segmentation for general video and robotics},
-  author = {Ambient},
+  title  = {Tempora-1: instruction-conditioned temporal video segmentation model for general video and robotics},
+  author = {Umapathi, Logesh Kumar},
   year   = {2026},
-  note   = {TODO(release): URL}
+  note   = {https://goambient.ai/blog/tempora-1/}
 }
 ```
