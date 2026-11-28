@@ -41,6 +41,9 @@ class VideoChunker:
         # Decoding is greedy, so FlashInfer's sampling kernels are not needed; they compile on first use and fail on
         # machines without a CUDA toolkit (nvcc, ninja). vLLM's own sampler gives the same greedy tokens.
         os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
+        # vLLM logs to stdout by default, which mixes its logs into JSON that the CLI or a user's script prints there.
+        # Send them to stderr (set VLLM_LOGGING_STREAM yourself to override). Must be set before vllm is imported.
+        os.environ.setdefault("VLLM_LOGGING_STREAM", "ext://sys.stderr")
         from transformers import AutoProcessor
         from vllm import LLM, SamplingParams
 

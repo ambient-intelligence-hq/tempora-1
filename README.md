@@ -94,13 +94,17 @@ pip install -e ".[client]"       # only talk to a running vLLM / SGLang server
 ```python
 from video_chunker import VideoChunker
 
-vc = VideoChunker()                      # released weights, thinking on
-res = vc.chunk("talk.mp4",
-               instruction="Segment by the talk sections",
-               fields=["person_speaking", "slide_title"])
-for c in res.chunks:
-    print(f"{c.start:7.1f} {c.end:7.1f}  {c.label}  {c.metadata}")
+if __name__ == "__main__":
+    vc = VideoChunker()                      # released weights, thinking on
+    res = vc.chunk("talk.mp4",
+                   instruction="Segment by the talk sections",
+                   fields=["person_speaking", "slide_title"])
+    for c in res.chunks:
+        print(f"{c.start:7.1f} {c.end:7.1f}  {c.label}  {c.metadata}")
 ```
+
+Keep the `if __name__ == "__main__":` guard in scripts: vLLM starts its engine in a new process that re-imports the
+script, and without the guard startup fails. vLLM's logs go to stderr, so stdout carries only your output.
 
 For many videos, build `Request`s and call `vc.generate(requests)`: each video is decoded once and the prompts run as
 one vLLM batch.
