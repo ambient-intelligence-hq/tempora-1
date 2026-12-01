@@ -1,7 +1,12 @@
 # Tempora-1
 
 
-[Blog post](https://goambient.ai/blog/tempora-1/) · [Model weights](https://huggingface.co/ambient-intelligence-labs/tempora-1) · [WGO-Bench results](results/wgo/RESULTS.md) · [Evaluation protocol](docs/wgo_protocol.md)
+[![Blog](https://img.shields.io/badge/Blog-Tempora--1-ff5a14)](https://goambient.ai/blog/tempora-1/)
+[![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-tempora--1-ffcc4d)](https://huggingface.co/ambient-intelligence-labs/tempora-1)
+[![Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Space-Try%20it-ffcc4d)](https://huggingface.co/spaces/infinitylogesh/tempora-1)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/j5w2bpunek)
+
+[WGO-Bench results](results/wgo/RESULTS.md) · [Evaluation protocol](docs/wgo_protocol.md)
 
 **Instruction-conditioned teporal video segmentation model for general video and robotics.** 
 
