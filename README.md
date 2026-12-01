@@ -122,25 +122,159 @@ video-chunker robot.mp4 --instruction "Separate segments for picking up and for 
     --task "put the cups in the sink" --no-thinking --out chunks.json
 ```
 
-### Serving with vLLM or SGLang
+### Serving with vLLM
+
+Start the server:
 
 ```bash
-docker run --gpus all --ipc=host -p 8000:8000 -v ~/.cache/huggingface:/root/.cache/huggingface -e HF_TOKEN \
-    -e VLLM_MAX_MEDIA_REQUEST_DECODE_BYTES=4000000000 vllm/vllm-openai:v0.33.0 ambient-intelligence-labs/tempora-1 \
-    --served-model-name tempora-1 --max-model-len 65536 --max-num-batched-tokens 32768 \
-    --limit-mm-per-prompt '{"image": 0, "video": 1}' --trust-request-mm-kwargs --reasoning-parser qwen3
+docker run --gpus all --ipc=host -p 8000:8000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    -e VLLM_MAX_MEDIA_REQUEST_DECODE_BYTES=8000000000 \
+    vllm/vllm-openai:v0.33.0 \
+    ambient-intelligence-labs/tempora-1 \
+        --served-model-name tempora-1 \
+        --max-num-batched-tokens 65536 \
+        --limit-mm-per-prompt '{"image": 0, "video": 1}' \
+        --trust-request-mm-kwargs \
+        --reasoning-parser qwen3
 ```
+
+Send a video (a 2-minute archival basketball newsreel; the server downloads it):
+
+```bash
+curl http://localhost:8000/v1/chat/completions -H "Content-Type: application/json" -d '{
+  "model": "tempora-1",
+  "temperature": 0,
+  "chat_template_kwargs": {"enable_thinking": true},
+  "media_io_kwargs": {"video": {"fps": 3.0008, "backend": "torchcodec"}},
+  "mm_processor_kwargs": {"do_sample_frames": false,
+    "size": {"shortest_edge": 25296896, "longest_edge": 44269568}},
+  "messages": [{"role": "user", "content": [
+    {"type": "video_url", "video_url": {"url": "https://goambient.ai/assets/blog/video-chunker/ncaa_1963.mp4"}},
+    {"type": "text", "text": "Instruction: Segment only the parts where gameplay is not shown: only the audience or cheerleaders are on screen.\nmetadata_fields: [\"description\"]\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}"}
+  ]}]
+}'
+```
+
+The answer is in `choices[0].message.content` as `{"chunks": [{"start", "end", "label", "metadata"}]}`; the reasoning,
+with thinking on, is in `reasoning_content`. Put your own instruction in the text: `Instruction:` says what counts as
+a segment, `Task:` (optional) what the person or robot is doing, and `metadata_fields` the fields to fill per segment.
+
+#### Video settings: compute them for each video
+
+`fps`, `shortest_edge` and `longest_edge` in the request above are for **this 128.8-second video**. They make the
+server show the model its best configuration : 3 frames per second, at most 540 frames, and 64 to 112 visual
+tokens (65,536 to 114,688 pixels) per frame. For another video:
+
+- `n` = 3 × duration in seconds, at most 540, rounded down to an even number (If your hardware/setup supports >540, go for it)
+- `fps` = (n + 0.5) / duration (the 0.5 makes the server keep exactly `n` frames)
+- `shortest_edge` = 65536 × n and `longest_edge` = 114688 × n (pixel limits for the whole clip)
+
+> [!WARNING]
+> Don't reuse these values on a longer video, and don't leave out `size`. Too few pixels get spread over too many
+> frames: the model can't read on-screen text and guesses names and labels.
+
+This snippet computes them from the video and sends the same request:
+
+```bash
+VIDEO=https://goambient.ai/assets/blog/video-chunker/ncaa_1963.mp4
+MAX_FRAMES=540   # frame cap; raise it only if your server limits allow (see below)
+read FPS SMIN SMAX < <(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO" | MAX_FRAMES=$MAX_FRAMES python3 -c '
+import os, sys; d = float(sys.stdin.read()); n = int(min(max(3 * d, 4), int(os.environ["MAX_FRAMES"]))) // 2 * 2
+print(f"{(n + 0.5) / d:.4f}", 65536 * n, 114688 * n)')
+
+curl http://localhost:8000/v1/chat/completions -H "Content-Type: application/json" -d @- <<EOF
+{
+  "model": "tempora-1",
+  "temperature": 0,
+  "max_tokens": 32768,
+  "chat_template_kwargs": {"enable_thinking": true},
+  "media_io_kwargs": {"video": {"fps": $FPS, "backend": "torchcodec"}},
+  "mm_processor_kwargs": {"do_sample_frames": false,
+    "size": {"shortest_edge": $SMIN, "longest_edge": $SMAX}},
+  "messages": [{"role": "user", "content": [
+    {"type": "video_url", "video_url": {"url": "$VIDEO"}},
+    {"type": "text", "text": "Instruction: Segment only the parts where gameplay is not shown: only the audience or cheerleaders are on screen.\nmetadata_fields: [\"description\"]\nReturn JSON: {\"chunks\":[{\"start\":sec,\"end\":sec,\"label\":...}]}"}
+  ]}]
+}
+EOF
+```
+
+Values for common lengths:
+
+| Video length | `n` | `fps` | `shortest_edge` | `longest_edge` |
+|---|---|---|---|---|
+| 30 s | 90 | 3.0167 | 5,898,240 | 10,321,920 |
+| 60 s | 180 | 3.0083 | 11,796,480 | 20,643,840 |
+| 2 min | 360 | 3.0042 | 23,592,960 | 41,287,680 |
+| 3 min or longer | 540 | 540.5 / seconds | 35,389,440 | 61,931,520 |
+
+The Python client does this for you:
+
 ```python
 from video_chunker.client import ChunkerClient
 res = ChunkerClient("http://localhost:8000/v1").chunk("talk.mp4", instruction="Segment by the talk sections")
 ```
 
-Use the client, or send what it sends. A server samples frames with its own defaults, which differ from the training
-sampling: a 720p clip gets about 5.6 times the visual tokens and the frame timestamps shift. The client adds
-per-video settings that make vLLM give the model the same frames, timestamps and prompt tokens as offline inference.
-One resize step still differs, and on WGO-Bench the server scores 0.47 to 0.49 seg F1 against 0.51 offline, all of
-it on the long HomER clips; for benchmark numbers, use offline inference. SGLang also works (0.48) but cannot be
-configured to match. Details, the SGLang command and the measurements: [docs/serving.md](docs/serving.md).
+#### Server flags
+
+- `--max-num-batched-tokens 65536` also sets the vision cache; it fits 540-1024 frames. A request that fails with "exceeds
+  the pre-allocated encoder cache size" needs a larger value (the default is 12,288).
+- `VLLM_MAX_MEDIA_REQUEST_DECODE_BYTES`: 540 decoded 1080p frames are about 3.4 GB; the default limit is about 0.7 GB.
+- `--trust-request-mm-kwargs` lets each request carry its video settings. It also lets any caller change them, so set
+  `--api-key` on a server others can reach.
+
+**More frames for long videos.** The model's default is 540 frames, so videos longer than 3 minutes are
+sampled below 3 fps (16 minutes: 0.55 fps) and short events can fall between frames. If your GPU has room, raise
+`MAX_FRAMES` and the server limits together. For longer videos, higher frames should give improved results.
+
+| Frame cap | `--max-num-batched-tokens` | `VLLM_MAX_MEDIA_REQUEST_DECODE_BYTES` |
+|---|---|---|
+| 540 (trained) | 32768 | 4000000000 |
+| 1080 | 65536 | 8000000000 |
+| 2160 | 131072 | 16000000000 |
+
+On WGO-Bench the vLLM server scores 0.47 to 0.49 seg F1 against 0.51 offline; use offline inference for benchmark
+numbers.
+
+### Serving with SGLang
+
+```bash
+docker run --gpus all --ipc=host -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    lmsysorg/sglang:v0.5.23 \
+    python3 -m sglang.launch_server \
+        --model-path ambient-intelligence-labs/tempora-1 \
+        --host 0.0.0.0 --port 30000 \
+        --served-model-name tempora-1 \
+        --context-length 65536 \
+        --reasoning-parser qwen3 \
+        --limit-mm-data-per-request '{"video": 1}' \
+        --mem-fraction-static 0.7 \
+        --mm-process-config '{
+          "video": {
+            "fps": 3, "min_frames": 4, "max_frames": 540,
+            "min_pixels": 65536, "max_pixels": 114688,
+            "size": {"shortest_edge": 4096, "longest_edge": 61931520}
+          }
+        }'
+```
+
+SGLang sets the video settings once for the whole server, so requests are the first curl above sent to port 30000
+without `media_io_kwargs` and `mm_processor_kwargs`. In `--mm-process-config`:
+
+- `fps`, `min_frames`, `max_frames`: 3 frames per second, at least 4 and at most 540 frames.
+- `min_pixels`, `max_pixels`: 64 to 112 visual tokens per frame.
+- `size`: a cap on the whole clip (114688 × 540) with a near-zero floor, so the per-frame limits apply at every
+  length. To allow more frames, raise `max_frames`, set `longest_edge` to 114688 × `max_frames`, and raise
+  `--context-length`.
+
+SGLang cannot match the training frame sampling exactly (0.48 seg F1 on WGO-Bench). Keep concurrency at 2 for long
+HD video.
+
+Details and measurements: [docs/serving.md](docs/serving.md).
 
 ### Writing instructions
 
